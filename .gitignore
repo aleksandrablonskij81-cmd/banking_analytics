@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+poetry.lock
+.idea/
+.vscode/
+.env
+logs/
+.pytest_cache/
+.coverage
+.mypy_cache/
+*.log
+.DS_Store
