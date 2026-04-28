@@ -3,8 +3,9 @@
 Содержит функцию загрузки транзакций из Excel-файла.
 """
 
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 
 def read_excel_operations(file_path: str = "data/operations.xlsx") -> pd.DataFrame:

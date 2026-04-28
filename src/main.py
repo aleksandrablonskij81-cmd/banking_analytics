@@ -1,9 +1,11 @@
 """
 Простой поиск по транзакциям.
-Пользователь вводит слово, программа находит все транзакции с этим словом в описании.
+Пользователь вводит слово, программа находит все транзакции с этим словом
+в описании.
 """
 
 import pandas as pd
+
 from src.utils import read_excel_operations
 
 
@@ -19,7 +21,8 @@ def search_transactions(df: pd.DataFrame, search_word: str) -> pd.DataFrame:
         pd.DataFrame: Отфильтрованный DataFrame.
     """
     # Приводим к нижнему регистру для поиска без учёта регистра
-    mask = df['Описание'].str.lower().str.contains(search_word.lower(), na=False)
+    mask = (df["Описание"].str.lower()
+            .str.contains(search_word.lower(), na=False))
     return df[mask]
 
 
@@ -54,9 +57,11 @@ def main():
 
     # Выводим первые 10 найденных транзакций
     for i, row in result.head(10).iterrows():
-        date = row['Дата операции'][:10] if pd.notna(row['Дата операции']) else "Нет даты"
-        desc = row['Описание'][:50] if pd.notna(row['Описание']) else "Нет описания"
-        amount = row['Сумма операции'] if pd.notna(row['Сумма операции']) else 0
+        date = (
+            row["Дата операции"][:10] if pd.notna(row["Дата операции"]) else "Нет даты"
+        )
+        desc = row["Описание"][:50] if pd.notna(row["Описание"]) else "Нет описания"
+        amount = row["Сумма операции"] if pd.notna(row["Сумма операции"]) else 0
         print(f"{i + 1}. {date} - {desc}")
         print(f"   Сумма: {amount} руб.\n")
 
